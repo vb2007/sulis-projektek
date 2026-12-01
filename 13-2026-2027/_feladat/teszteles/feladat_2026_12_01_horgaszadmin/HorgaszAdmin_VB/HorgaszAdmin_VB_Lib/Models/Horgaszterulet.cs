@@ -1,4 +1,4 @@
-namespace HorgaszAdmin_VB_Lib;
+namespace HorgaszAdmin_VB_Lib.Models;
 
 public class Horgaszterulet
 {

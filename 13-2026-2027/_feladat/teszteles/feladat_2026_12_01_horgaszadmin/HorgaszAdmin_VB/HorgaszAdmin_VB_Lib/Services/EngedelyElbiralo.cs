@@ -1,4 +1,7 @@
-namespace HorgaszAdmin_VB_Lib;
+using HorgaszAdmin_VB_Lib.Enums;
+using HorgaszAdmin_VB_Lib.Models;
+
+namespace HorgaszAdmin_VB_Lib.Services;
 
 public class EngedelyElbiralo
 {
