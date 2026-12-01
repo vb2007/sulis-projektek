@@ -6,12 +6,15 @@ namespace HorgaszAdmin_VB_Console
     {
         static void Main(string[] args)
         {
-            var elbiralo = new EngedelyElbiralo();
-            var felnott = new Horgasz("Kiss Béla", new DateOnly(1990, 1, 1));
-            var gyerek = new Horgasz("Kiss Peti", new DateOnly(2018, 1, 1));
+            EngedelyElbiralo elbiralo = new();
+
+            Horgasz felnott = new("Kiss Béla", new DateOnly(1990, 1, 1));
+            Horgasz gyerek = new("Kiss Peti", new DateOnly(2018, 1, 1));
+
             felnott.TagsagiDijEvek.Add(2026);
-            var tisza = new Horgaszterulet("Tisza");
-            var vedett = new Horgaszterulet("Védett tó", true);
+
+            Horgaszterulet tisza = new("Tisza");
+            Horgaszterulet vedett = new("Védett tó", true);
 
             Kerelem(elbiralo, felnott, tisza, EngedelyTipus.Napi, "2026-05-01", "2026-05-01");
             Kerelem(elbiralo, felnott, tisza, EngedelyTipus.Napi, "2026-05-01", "2026-05-01");
@@ -25,7 +28,8 @@ namespace HorgaszAdmin_VB_Console
         static void Kerelem(EngedelyElbiralo elbiralo, Horgasz horgasz, Horgaszterulet terulet,
             EngedelyTipus tipus, string kezdet, string veg, Horgasz? kisero = null)
         {
-            var eredmeny = elbiralo.Elbiral(horgasz, terulet, tipus, DateOnly.Parse(kezdet), DateOnly.Parse(veg), kisero);
+            Eredmeny eredmeny = elbiralo.Elbiral(horgasz, terulet, tipus, DateOnly.Parse(kezdet), DateOnly.Parse(veg), kisero);
+
             Console.WriteLine($"{horgasz.Nev} - {terulet.Nev} - {tipus} {kezdet}..{veg}: {eredmeny}");
         }
     }
