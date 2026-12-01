@@ -2,7 +2,7 @@ using HorgaszAdmin_VB_Lib.Enums;
 using HorgaszAdmin_VB_Lib.Models;
 using HorgaszAdmin_VB_Lib.Services;
 
-namespace HorgaszAdmin_VB_Test;
+namespace HorgaszAdmin_VB_Test.Base;
 
 public abstract class PermitEvaluatorTestBase
 {
