@@ -1,29 +1,29 @@
 namespace HorgaszAdmin_VB_Lib.Models;
 
-public class Horgasz
+public class Angler
 {
-    public string Nev { get; }
-    public DateOnly SzuletesiDatum { get; }
-    public bool Aktiv { get; }
-    public List<(DateOnly Kezdet, DateOnly Veg)> Eltiltasok { get; } = [];
-    public HashSet<int> TagsagiDijEvek { get; } = [];
+    public string Name { get; }
+    public DateOnly BirthDate { get; }
+    public bool Active { get; }
+    public List<(DateOnly Start, DateOnly End)> Bans { get; } = [];
+    public HashSet<int> MembershipFeeYears { get; } = [];
 
-    public Horgasz(string nev, DateOnly szuletesiDatum, bool aktiv = true)
+    public Angler(string name, DateOnly birthDate, bool active = true)
     {
-        if (string.IsNullOrWhiteSpace(nev))
+        if (string.IsNullOrWhiteSpace(name))
         {
-            throw new ArgumentException("A név nem lehet üres.", nameof(nev));
+            throw new ArgumentException("A név nem lehet üres.", nameof(name));
         }
 
-        Nev = nev;
-        SzuletesiDatum = szuletesiDatum;
-        Aktiv = aktiv;
+        Name = name;
+        BirthDate = birthDate;
+        Active = active;
     }
 
-    // A 14. életévét még be nem töltött horgász gyermek.
-    public bool Gyermek(DateOnly nap) => SzuletesiDatum.AddYears(14) > nap;
+    // An angler who has not yet turned 14 is a child.
+    public bool IsChild(DateOnly day) => BirthDate.AddYears(14) > day;
 
-    // Az eltiltás kezdő és záró napja is az eltiltás része.
-    public bool EltiltasAlatt(DateOnly kezdet, DateOnly veg) =>
-        Eltiltasok.Any(e => e.Kezdet <= veg && kezdet <= e.Veg);
+    // Both the first and the last day of a ban count as banned.
+    public bool IsBanned(DateOnly start, DateOnly end) =>
+        Bans.Any(e => e.Start <= end && start <= e.End);
 }

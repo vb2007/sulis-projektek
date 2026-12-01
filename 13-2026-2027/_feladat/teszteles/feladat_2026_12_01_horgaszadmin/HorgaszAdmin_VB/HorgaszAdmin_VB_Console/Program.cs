@@ -8,31 +8,31 @@ namespace HorgaszAdmin_VB_Console
     {
         static void Main(string[] args)
         {
-            EngedelyElbiralo elbiralo = new();
+            PermitEvaluator evaluator = new();
 
-            Horgasz felnott = new("Kiss Béla", new DateOnly(1990, 1, 1));
-            Horgasz gyerek = new("Kiss Peti", new DateOnly(2018, 1, 1));
+            Angler adult = new("Kiss Béla", new DateOnly(1990, 1, 1));
+            Angler child = new("Kiss Peti", new DateOnly(2018, 1, 1));
 
-            felnott.TagsagiDijEvek.Add(2026);
+            adult.MembershipFeeYears.Add(2026);
 
-            Horgaszterulet tisza = new("Tisza");
-            Horgaszterulet vedett = new("Védett tó", true);
+            FishingArea river = new("Tisza");
+            FishingArea protectedArea = new("Védett tó", true);
 
-            Kerelem(elbiralo, felnott, tisza, EngedelyTipus.Napi, "2026-05-01", "2026-05-01");
-            Kerelem(elbiralo, felnott, tisza, EngedelyTipus.Napi, "2026-05-01", "2026-05-01");
-            Kerelem(elbiralo, felnott, vedett, EngedelyTipus.Eves, "2026-03-01", "2026-12-31");
-            Kerelem(elbiralo, gyerek, vedett, EngedelyTipus.Napi, "2026-05-10", "2026-05-10");
-            Kerelem(elbiralo, felnott, vedett, EngedelyTipus.Napi, "2026-05-10", "2026-05-10");
-            Kerelem(elbiralo, gyerek, vedett, EngedelyTipus.Napi, "2026-05-10", "2026-05-10", felnott);
-            Kerelem(elbiralo, felnott, tisza, EngedelyTipus.Idoszakos, "2026-06-01", "2026-06-10");
+            Request(evaluator, adult, river, PermitType.Daily, "2026-05-01", "2026-05-01");
+            Request(evaluator, adult, river, PermitType.Daily, "2026-05-01", "2026-05-01");
+            Request(evaluator, adult, protectedArea, PermitType.Annual, "2026-03-01", "2026-12-31");
+            Request(evaluator, child, protectedArea, PermitType.Daily, "2026-05-10", "2026-05-10");
+            Request(evaluator, adult, protectedArea, PermitType.Daily, "2026-05-10", "2026-05-10");
+            Request(evaluator, child, protectedArea, PermitType.Daily, "2026-05-10", "2026-05-10", adult);
+            Request(evaluator, adult, river, PermitType.Periodic, "2026-06-01", "2026-06-10");
         }
 
-        static void Kerelem(EngedelyElbiralo elbiralo, Horgasz horgasz, Horgaszterulet terulet,
-            EngedelyTipus tipus, string kezdet, string veg, Horgasz? kisero = null)
+        static void Request(PermitEvaluator evaluator, Angler angler, FishingArea area,
+            PermitType type, string start, string end, Angler? companion = null)
         {
-            Eredmeny eredmeny = elbiralo.Elbiral(horgasz, terulet, tipus, DateOnly.Parse(kezdet), DateOnly.Parse(veg), kisero);
+            Result result = evaluator.Evaluate(angler, area, type, DateOnly.Parse(start), DateOnly.Parse(end), companion);
 
-            Console.WriteLine($"{horgasz.Nev} - {terulet.Nev} - {tipus} {kezdet}..{veg}: {eredmeny}");
+            Console.WriteLine($"{angler.Name} - {area.Name} - {type} {start}..{end}: {result}");
         }
     }
 }
