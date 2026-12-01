@@ -2,8 +2,8 @@
 
 public class DataStoer : IDataStore
 {
-    Dictionary<int, ToDoItem> toDoItems = new();
-    Dictionary<string, User> users = new();
+    readonly Dictionary<int, ToDoItem> toDoItems = new();
+    readonly Dictionary<string, User> users = new();
 
     public bool Add(ToDoItem item)
     {
