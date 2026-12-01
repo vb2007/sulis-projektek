@@ -2,24 +2,51 @@
 
 public class DataStoer : IDataStore
 {
+    Dictionary<int, ToDoItem> toDoItems = new();
+    Dictionary<string, User> users = new();
+
     public bool Add(ToDoItem item)
     {
-        throw new NotImplementedException();
+        if (!toDoItems.ContainsKey(item.Id))
+        {
+            return false;
+        }
+
+        toDoItems.Add(item.Id, item);
+        return true;
     }
 
     public bool Add(User item)
     {
-        throw new NotImplementedException();
+        if (!users.ContainsKey(item.UserName))
+        {
+            return false;
+        }
+
+        users.Add(item.UserName, item);
+        return true;
     }
 
     public bool Delete(ToDoItem item)
     {
-        throw new NotImplementedException();
+        if (!toDoItems.ContainsKey(item.Id))
+        {
+            return false;
+        }
+
+        toDoItems.Remove(item.Id);
+        return true;
     }
 
     public bool Delete(User item)
     {
-        throw new NotImplementedException();
+        if (!users.ContainsKey(item.UserName))
+        {
+            return false; 
+        }
+
+        users.Remove(item.UserName);
+        return true;
     }
 
     public IEnumerable<ToDoItem> GetAll()
