@@ -21,4 +21,4 @@ SET DEFAULT ROLE 'admin' TO 'kalman'@'%';
 SET DEFAULT ROLE 'recepcios' TO 'akos'@'%', 'emese'@'%';
 SET DEFAULT ROLE 'paciens' TO 'marika'@'%', 'laszlone'@'%';
 
--- FLUSH PRIVILEGES;
+FLUSH PRIVILEGES;
