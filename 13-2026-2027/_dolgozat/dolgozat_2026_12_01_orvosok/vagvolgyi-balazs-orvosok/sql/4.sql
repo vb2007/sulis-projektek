@@ -1,2 +1,3 @@
 CREATE DATABASE orvosok
-COLLATE utf8mb4_hu_ci;
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_hungarian_ci;
