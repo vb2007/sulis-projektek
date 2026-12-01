@@ -2,5 +2,5 @@
 
 public class ToDoItem
 {
-    public int Id { get; init; }
+    public int Id { get; set; }
 }

@@ -7,43 +7,74 @@ namespace ToDo_VB_API.Controllers;
 [ApiController]
 public class ToDoItemController : ControllerBase
 {
-    IDataStore dataStore;
+    readonly IDataStore dataStore;
     public ToDoItemController(IDataStore dataStore)
     {
         this.dataStore = dataStore
             ?? throw new ArgumentNullException(nameof(dataStore));
     }
 
-
     // GET: api/<ToDoItemController>
     [HttpGet]
     public IEnumerable<ToDoItem> Get()
     {
-        return new string[] { "value1", "value2" };
+        return ((IItemStore<ToDoItem>)dataStore).GetAll();
     }
 
     // GET api/<ToDoItemController>/5
     [HttpGet("{id}")]
-    public string Get(int id)
+    public IActionResult Get(int id)
     {
-        return "value";
+        ToDoItem? item = Get().FirstOrDefault(x => x.Id == id);
+        return item == null ? NotFound() : Ok(item);
     }
 
     // POST api/<ToDoItemController>
     [HttpPost]
-    public void Post([FromBody] string value)
+    public IActionResult Post([FromBody] ToDoItem value)
     {
+        int newId = 1;
+        try
+        {
+            newId = Get().Max(x => x.Id) + 1;
+        }
+        catch
+        {
+            return BadRequest("Invalid value.");
+        }
+
+        value.Id = newId;
+        dataStore.Add(value);
+
+        return Ok(value);
     }
 
     // PUT api/<ToDoItemController>/5
     [HttpPut("{id}")]
-    public void Put(int id, [FromBody] string value)
+    public IActionResult Put(int id, [FromBody] ToDoItem value)
     {
+        value.Id = id;
+        
+        if (!dataStore.Update(value))
+        {
+            return NotFound();
+        }
+
+        return Ok(value);
     }
 
     // DELETE api/<ToDoItemController>/5
     [HttpDelete("{id}")]
-    public void Delete(int id)
+    public IActionResult Delete(int id)
     {
+        ToDoItem? item = Get().FirstOrDefault(x => x.Id == id);
+
+        if (item == null)
+        {
+            return NotFound();
+        }
+
+        dataStore.Delete(item);
+        return Ok(item);
     }
 }
