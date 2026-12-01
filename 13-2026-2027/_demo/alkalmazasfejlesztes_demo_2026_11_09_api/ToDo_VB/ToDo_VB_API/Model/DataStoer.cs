@@ -49,23 +49,35 @@ public class DataStoer : IDataStore
         return true;
     }
 
-    public IEnumerable<ToDoItem> GetAll()
-    {
-        throw new NotImplementedException();
-    }
-
     public bool Update(ToDoItem item)
     {
-        throw new NotImplementedException();
+        if (!toDoItems.ContainsKey(item.Id))
+        {
+            return false;
+        }
+
+        toDoItems[item.Id] = item;
+        return true;
     }
 
     public bool Update(User item)
     {
-        throw new NotImplementedException();
+        if (!users.ContainsKey(item.UserName))
+        {
+            return false;
+        }
+
+        users[item.UserName] = item;
+        return true;
+    }
+
+    public IEnumerable<ToDoItem> GetAll()
+    {
+        return toDoItems.Values;
     }
 
     IEnumerable<User> IItemStore<User>.GetAll()
     {
-        throw new NotImplementedException();
+        return users.Values;
     }
 }
