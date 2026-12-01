@@ -20,10 +20,10 @@ public class Angler
         Active = active;
     }
 
-    // An angler who has not yet turned 14 is a child.
+    //under 14
     public bool IsChild(DateOnly day) => BirthDate.AddYears(14) > day;
 
-    // Both the first and the last day of a ban count as banned.
+    //1st + last day counts as banned
     public bool IsBanned(DateOnly start, DateOnly end) =>
         Bans.Any(e => e.Start <= end && start <= e.End);
 }

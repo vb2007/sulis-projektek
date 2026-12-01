@@ -6,7 +6,6 @@ public class Permit
     public FishingArea Area { get; }
     public DateOnly Start { get; }
     public DateOnly End { get; }
-    // The adult companion on a child's permit.
     public Angler? Companion { get; }
 
     public Permit(Angler angler, FishingArea area, DateOnly start, DateOnly end, Angler? companion = null)
