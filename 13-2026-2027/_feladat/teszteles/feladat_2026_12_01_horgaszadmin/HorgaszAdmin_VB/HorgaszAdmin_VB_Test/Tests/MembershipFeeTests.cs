@@ -25,4 +25,14 @@ public class MembershipFeeTests : PermitEvaluatorTestBase
         h.MembershipFeeYears.Add(2025);
         Assert.That(Request(h, _river, PermitType.Periodic, D(2026, 6, 1), D(2026, 6, 3)), Is.EqualTo(Result.NoMembershipFee));
     }
+
+    [Test]
+    [Description("Évek közötti időszakos engedélyhez mindkét év tagdíja kell")]
+    public void CrossYearNeedsBothYears()
+    {
+        Assert.That(Request(_adult, _river, PermitType.Periodic, D(2026, 12, 29), D(2027, 1, 2)), Is.EqualTo(Result.NoMembershipFee), "2027-re nincs tagdíj");
+
+        _adult.MembershipFeeYears.Add(2027);
+        Assert.That(Request(_adult, _river, PermitType.Periodic, D(2026, 12, 29), D(2027, 1, 2)), Is.EqualTo(Result.Accepted));
+    }
 }

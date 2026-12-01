@@ -92,4 +92,26 @@ public class ChildTests : PermitEvaluatorTestBase
 
         Assert.That(Request(child, _protectedArea, PermitType.Daily, D(2026, 5, 6), D(2026, 5, 6), _adult), Is.EqualTo(Result.MonthlyLimitExceeded));
     }
+
+    [Test]
+    [Description("A kísérő eltiltása az időszak bármely napján kizárja")]
+    public void CompanionBannedDuringPeriod()
+    {
+        var child = Child("Gyerek", D(2018, 1, 1));
+        Request(_adult, _protectedArea, PermitType.Periodic, D(2026, 5, 1), D(2026, 5, 3));
+        _adult.Bans.Add((D(2026, 5, 3), D(2026, 5, 9)));
+
+        Assert.That(Request(child, _protectedArea, PermitType.Periodic, D(2026, 5, 1), D(2026, 5, 3), _adult), Is.EqualTo(Result.InvalidCompanion));
+    }
+
+    [Test]
+    [Description("Az eltiltott gyermek a kísérővel sem kaphat engedélyt")]
+    public void BannedChildRejectedEvenWithCompanion()
+    {
+        var child = Child("Gyerek", D(2018, 1, 1));
+        child.Bans.Add((D(2026, 5, 1), D(2026, 5, 1)));
+        Request(_adult, _protectedArea, PermitType.Daily, D(2026, 5, 1), D(2026, 5, 1));
+
+        Assert.That(Request(child, _protectedArea, PermitType.Daily, D(2026, 5, 1), D(2026, 5, 1), _adult), Is.EqualTo(Result.Banned));
+    }
 }

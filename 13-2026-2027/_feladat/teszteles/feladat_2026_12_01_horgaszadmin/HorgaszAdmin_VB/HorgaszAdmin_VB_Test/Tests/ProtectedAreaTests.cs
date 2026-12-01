@@ -45,4 +45,29 @@ public class ProtectedAreaTests : PermitEvaluatorTestBase
 
         Assert.That(Request(_adult, _protectedArea, PermitType.Periodic, D(2026, 5, 10), D(2026, 5, 14)), Is.EqualTo(Result.Accepted), "Más terület napjai nem számítanak");
     }
+
+    [Test]
+    [Description("Egyetlen kérelemmel is legfeljebb 5 nap kérhető egy hónapra")]
+    public void SingleRequestMonthlyBoundary()
+    {
+        Assert.That(Request(_adult, _protectedArea, PermitType.Periodic, D(2026, 5, 1), D(2026, 5, 6)), Is.EqualTo(Result.MonthlyLimitExceeded), "6 nap");
+        Assert.That(Request(_adult, _protectedArea, PermitType.Periodic, D(2026, 5, 1), D(2026, 5, 5)), Is.EqualTo(Result.Accepted), "5 nap");
+    }
+
+    [Test]
+    [Description("A havi keretbe csak az azonos év és hónap napjai számítanak")]
+    public void MonthlyLimitDifferentYear()
+    {
+        _adult.MembershipFeeYears.Add(2027);
+        Request(_adult, _protectedArea, PermitType.Periodic, D(2026, 5, 1), D(2026, 5, 5));
+
+        Assert.That(Request(_adult, _protectedArea, PermitType.Periodic, D(2027, 5, 1), D(2027, 5, 5)), Is.EqualTo(Result.Accepted));
+    }
+
+    [Test]
+    [Description("Felnőtt védett területen kísérő nélkül is kaphat engedélyt")]
+    public void AdultProtectedWithoutCompanion()
+    {
+        Assert.That(Request(_adult, _protectedArea, PermitType.Daily, D(2026, 5, 1), D(2026, 5, 1)), Is.EqualTo(Result.Accepted));
+    }
 }
