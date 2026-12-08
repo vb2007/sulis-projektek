@@ -24,7 +24,6 @@ public class LoadingTests(BrowserType browser) : BaseTest(browser)
         }
     }
 
-    // Start cargo: 3 t, capacity 12 t.
     [TestCase("5", 8)]
     [TestCase("9", 12)]
     [Description("A stopped truck can be loaded up to its capacity.")]

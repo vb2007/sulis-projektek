@@ -5,10 +5,6 @@ using OpenQA.Selenium;
 
 namespace JarmuOsztaly_VB_Test.Infrastructure;
 
-/// <summary>
-/// Base for every UI fixture: one browser per fixture (per browser type), a fresh page load per test,
-/// and a screenshot when a test fails.
-/// </summary>
 [TestFixtureSource(typeof(TestSettings), nameof(TestSettings.Browsers))]
 public abstract class BaseTest(BrowserType browser)
 {
@@ -24,7 +20,6 @@ public abstract class BaseTest(BrowserType browser)
     [SetUp]
     public void OpenSite()
     {
-        // Reloading resets the JavaScript state (motor / kamion objects) between tests.
         Driver.Navigate().GoToUrl(TestSettings.SiteUrl);
         Page = new MainPage(Driver);
     }
@@ -32,7 +27,6 @@ public abstract class BaseTest(BrowserType browser)
     [TearDown]
     public void CleanUp()
     {
-        // An open alert would make the screenshot (and the next navigation) throw, so close it first.
         Driver.DismissAlertIfPresent();
 
         if (TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed)
@@ -57,7 +51,6 @@ public abstract class BaseTest(BrowserType browser)
         }
         catch (WebDriverException e)
         {
-            // Never let a failed screenshot hide the real test failure.
             TestContext.Progress.WriteLine($"Screenshot failed: {e.Message}");
         }
     }

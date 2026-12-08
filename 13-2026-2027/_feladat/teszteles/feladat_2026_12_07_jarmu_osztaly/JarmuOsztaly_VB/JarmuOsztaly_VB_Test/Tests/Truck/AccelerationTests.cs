@@ -10,7 +10,6 @@ public class AccelerationTests(BrowserType browser) : BaseTest(browser)
 {
     private TruckPanel Truck => Page.Truck;
 
-    // Start: 75 km/h, 40 %. Fuel cost = Math.round(value / 7).
     [TestCase("10", 85, 39)]
     [TestCase("65", 140, 31)]
     [Description("A valid value increases the speed and consumes fuel.")]

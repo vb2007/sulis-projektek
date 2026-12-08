@@ -2,9 +2,6 @@ using OpenQA.Selenium;
 
 namespace JarmuOsztaly_VB_Test.Pages;
 
-/// <summary>
-/// Page object for fooldal.html: two vehicle panels side by side.
-/// </summary>
 public class MainPage(IWebDriver driver)
 {
     public const string ExpectedTitle = "Jármű osztály projekt";

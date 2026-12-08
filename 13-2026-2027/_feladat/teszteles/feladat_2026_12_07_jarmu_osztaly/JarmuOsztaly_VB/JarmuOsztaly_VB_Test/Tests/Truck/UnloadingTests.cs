@@ -23,7 +23,6 @@ public class UnloadingTests(BrowserType browser) : BaseTest(browser)
         }
     }
 
-    // Start cargo: 3 t.
     [TestCase("1", 2)]
     [TestCase("3", 0)]
     [Description("A stopped truck can be unloaded down to zero.")]

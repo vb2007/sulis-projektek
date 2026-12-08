@@ -6,7 +6,6 @@ namespace JarmuOsztaly_VB_Test.Helpers;
 
 public static class WaitExtensions
 {
-    /// <summary>Waits until the element has non-empty text and returns it.</summary>
     public static string WaitForText(this IWebDriver driver, By locator, TimeSpan? timeout = null)
     {
         var wait = new WebDriverWait(driver, timeout ?? TestSettings.Timeout)
@@ -20,7 +19,6 @@ public static class WaitExtensions
         });
     }
 
-    /// <summary>Waits until the element's text becomes empty.</summary>
     public static void WaitForEmpty(this IWebDriver driver, By locator, TimeSpan timeout)
     {
         var wait = new WebDriverWait(driver, timeout)

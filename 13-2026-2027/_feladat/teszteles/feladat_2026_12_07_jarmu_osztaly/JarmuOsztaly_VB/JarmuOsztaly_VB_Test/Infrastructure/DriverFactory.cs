@@ -5,9 +5,6 @@ using OpenQA.Selenium.Edge;
 
 namespace JarmuOsztaly_VB_Test.Infrastructure;
 
-/// <summary>
-/// Creates a configured WebDriver. Driver binaries are resolved by Selenium Manager automatically.
-/// </summary>
 public static class DriverFactory
 {
     public static IWebDriver Create(BrowserType browser, bool headless)

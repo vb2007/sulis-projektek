@@ -10,7 +10,6 @@ public class DecelerationTests(BrowserType browser) : BaseTest(browser)
 {
     private TruckPanel Truck => Page.Truck;
 
-    // Start: 75 km/h, 40 %. Fuel cost = Math.round(value / 15).
     [TestCase("25", 50, 38)]
     [TestCase("75", 0, 35)]
     [Description("A valid value decreases the speed and consumes fuel.")]

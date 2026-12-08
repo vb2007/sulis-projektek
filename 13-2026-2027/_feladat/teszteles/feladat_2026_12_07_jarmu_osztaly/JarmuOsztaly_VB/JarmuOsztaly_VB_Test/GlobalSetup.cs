@@ -2,9 +2,6 @@ using JarmuOsztaly_VB_Test.Infrastructure;
 
 namespace JarmuOsztaly_VB_Test;
 
-/// <summary>
-/// Runs once before / after every test in the assembly (no namespace filter, because it sits in the root namespace).
-/// </summary>
 [SetUpFixture]
 public class GlobalSetup
 {

@@ -10,7 +10,6 @@ public class DecelerationTests(BrowserType browser) : BaseTest(browser)
 {
     private MotorPanel Motor => Page.Motor;
 
-    // Start: 120 km/h, 70 %. Fuel cost = Math.round(value / 15).
     [TestCase("20", 100, 69)]
     [TestCase("120", 0, 62)]
     [Description("A valid value decreases the speed and consumes fuel.")]

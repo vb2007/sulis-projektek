@@ -3,10 +3,6 @@ using JarmuOsztaly_VB_Test.Infrastructure;
 
 namespace JarmuOsztaly_VB_Test.Tests;
 
-/// <summary>
-/// Bugs found in jarmu.js. Each test asserts the CORRECT behaviour and is ignored so the suite stays green.
-/// Remove the [Ignore] once the site is fixed.
-/// </summary>
 [Category("KnownBug")]
 [Description("Known defects of the website")]
 public class KnownBugTests(BrowserType browser) : BaseTest(browser)

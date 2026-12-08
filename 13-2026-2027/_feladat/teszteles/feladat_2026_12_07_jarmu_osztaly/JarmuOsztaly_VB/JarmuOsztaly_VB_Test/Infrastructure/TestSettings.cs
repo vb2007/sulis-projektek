@@ -1,9 +1,5 @@
 namespace JarmuOsztaly_VB_Test.Infrastructure;
 
-/// <summary>
-/// Run settings, overridable from the command line, e.g.
-/// <c>dotnet test --test-parameter Browsers=Chrome,Edge --test-parameter Headless=false</c>
-/// </summary>
 public static class TestSettings
 {
     public static BrowserType[] Browsers =>
