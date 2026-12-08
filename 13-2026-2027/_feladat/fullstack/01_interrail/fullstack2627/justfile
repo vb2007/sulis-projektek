@@ -11,8 +11,13 @@ setup-volumes:
     @docker volume create shared_pnpm | Out-Null
     @docker volume create shared_composer | Out-Null
 
+# Docker Desktop drops the nested ./.env file mounts (compose.yaml) whenever another container
+# mounts ./backend, exposing the empty placeholder file underneath. Hard-linking the placeholders
+# to the root .env makes them the same file, so the containers see it either way.
+# Re-linked every run in case an editor replaced .env on save; a non-empty file with different content is left alone.
 ensure-env:
     @if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+    @foreach ($f in 'backend/.env','frontend/.env') { if ((Test-Path $f) -and (Get-Item $f).Length -gt 0 -and (Get-Content -Raw $f) -ne (Get-Content -Raw .env)) { Write-Warning "$f differs from .env, not linking" } else { Remove-Item $f -Force -ErrorAction SilentlyContinue; New-Item -ItemType HardLink -Path $f -Target .env | Out-Null } }
 
 frontend-init: setup-volumes ensure-env
     @docker run --rm -v "${PWD}/frontend:/app" -v "shared_pnpm:/home/node/.pnpm-store" --entrypoint pnpm idomi27/vue:2627 install --frozen-lockfile
