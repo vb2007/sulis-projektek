@@ -1,9 +1,8 @@
 using OpenQA.Selenium;
 
-namespace JarmuOsztaly_VB_Test.Pages
+namespace JarmuOsztaly_VB_Test.Pages;
+
+public class MotorPanel(IWebDriver driver) : VehiclePanel(driver, "motor")
 {
-    public class MotorPanel(IWebDriver driver) : VehiclePanel(driver, "motor")
-    {
-        public void Wheelie() => Button("egykerekezes").Click();
-    }
+    public void Wheelie() => Button("egykerekezes").Click();
 }

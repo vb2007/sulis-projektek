@@ -1,8 +1,7 @@
-namespace JarmuOsztaly_VB_Test.Infrastructure
+namespace JarmuOsztaly_VB_Test.Infrastructure;
+
+public enum BrowserType
 {
-    public enum BrowserType
-    {
-        Chrome,
-        Edge,
-    }
+    Chrome,
+    Edge,
 }
