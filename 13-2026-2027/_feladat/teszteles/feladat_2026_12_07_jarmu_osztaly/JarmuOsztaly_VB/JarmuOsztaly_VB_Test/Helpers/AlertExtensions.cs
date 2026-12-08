@@ -54,6 +54,8 @@ public static class AlertExtensions
     public static void DismissAlertIfPresent(this IWebDriver driver)
     {
         while (driver.IsAlertPresent())
+        {
             driver.SwitchTo().Alert().Dismiss();
+        }
     }
 }

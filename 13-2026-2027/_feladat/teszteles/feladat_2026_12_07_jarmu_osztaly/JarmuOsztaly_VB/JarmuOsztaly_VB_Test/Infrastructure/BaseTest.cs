@@ -30,7 +30,9 @@ public abstract class BaseTest(BrowserType browser)
         Driver.DismissAlertIfPresent();
 
         if (TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed)
+        {
             SaveScreenshot();
+        }
     }
 
     [OneTimeTearDown]
@@ -49,9 +51,9 @@ public abstract class BaseTest(BrowserType browser)
             ((ITakesScreenshot)Driver).GetScreenshot().SaveAsFile(file);
             TestContext.AddTestAttachment(file, "Screenshot at failure");
         }
-        catch (WebDriverException e)
+        catch (WebDriverException ex)
         {
-            TestContext.Progress.WriteLine($"Screenshot failed: {e.Message}");
+            TestContext.Progress.WriteLine($"Screenshot failed: {ex.Message}");
         }
     }
 }

@@ -11,7 +11,10 @@ public class GlobalSetup
         Assert.That(TestSettings.SitePath, Does.Exist, "The website under test was not copied to the output directory.");
 
         if (Directory.Exists(TestSettings.ScreenshotDirectory))
+        {
             Directory.Delete(TestSettings.ScreenshotDirectory, recursive: true);
+        }
+
         Directory.CreateDirectory(TestSettings.ScreenshotDirectory);
 
         TestContext.Progress.WriteLine(

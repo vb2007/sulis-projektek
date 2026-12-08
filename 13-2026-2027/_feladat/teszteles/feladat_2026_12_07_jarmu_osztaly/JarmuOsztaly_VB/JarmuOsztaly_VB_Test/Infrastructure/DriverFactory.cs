@@ -15,14 +15,18 @@ public static class DriverFactory
             BrowserType.Edge => new EdgeDriver(Configure(new EdgeOptions(), headless)),
             _ => throw new ArgumentOutOfRangeException(nameof(browser), browser, "Unsupported browser."),
         };
+
         driver.Manage().Timeouts().PageLoad = TimeSpan.FromSeconds(30);
         return driver;
     }
 
     private static T Configure<T>(T options, bool headless) where T : ChromiumOptions
     {
-        if (headless)
+        if (headless) 
+        {
             options.AddArgument("--headless=new");
+        }
+
         options.AddArguments("--window-size=1400,900", "--disable-gpu", "--no-first-run");
         return options;
     }

@@ -11,7 +11,7 @@ public class MainPage(IWebDriver driver)
 
     public IReadOnlyList<string> Headings => driver.FindElements(By.TagName("h1")).Select(h => h.Text).ToList();
 
-    public MotorPanel Motor { get; } = new(driver);
+    public MotorPanel Motor { get; } = new MotorPanel(driver);
 
-    public TruckPanel Truck { get; } = new(driver);
+    public TruckPanel Truck { get; } = new TruckPanel(driver);
 }

@@ -51,7 +51,10 @@ public abstract partial class VehiclePanel(IWebDriver driver, string prefix)
     {
         Match match = NumberRegex().Match(text);
         if (!match.Success)
+        {
             throw new FormatException($"No number in \"{text}\".");
+        }
+
         return int.Parse(match.Value);
     }
 
