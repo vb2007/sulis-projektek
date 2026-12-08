@@ -8,7 +8,7 @@ public static class WaitExtensions
 {
     public static string WaitForText(this IWebDriver driver, By locator, TimeSpan? timeout = null)
     {
-        var wait = new WebDriverWait(driver, timeout ?? TestSettings.Timeout)
+        WebDriverWait wait = new WebDriverWait(driver, timeout ?? TestSettings.Timeout)
         {
             Message = $"Element {locator} stayed empty.",
         };
@@ -21,7 +21,7 @@ public static class WaitExtensions
 
     public static void WaitForEmpty(this IWebDriver driver, By locator, TimeSpan timeout)
     {
-        var wait = new WebDriverWait(driver, timeout)
+        WebDriverWait wait = new WebDriverWait(driver, timeout)
         {
             Message = $"Element {locator} was not cleared.",
         };

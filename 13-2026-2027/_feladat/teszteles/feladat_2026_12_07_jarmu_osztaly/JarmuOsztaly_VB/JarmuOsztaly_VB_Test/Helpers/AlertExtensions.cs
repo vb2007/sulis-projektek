@@ -8,7 +8,7 @@ public static class AlertExtensions
 {
     public static IAlert WaitForAlert(this IWebDriver driver)
     {
-        var wait = new WebDriverWait(driver, TestSettings.Timeout);
+        WebDriverWait wait = new WebDriverWait(driver, TestSettings.Timeout);
         wait.IgnoreExceptionTypes(typeof(NoAlertPresentException));
         return wait.Until(d => d.SwitchTo().Alert());
     }
