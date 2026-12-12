@@ -1,3 +1,4 @@
+using ToDo_VB_API.Model;
 
 namespace ToDo_VB_API;
 
@@ -10,6 +11,9 @@ public class Program
         // Add services to the container.
 
         builder.Services.AddControllers();
+
+        builder.Services.AddSingleton<IDataStore, DataStoer>();
+        
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
         builder.Services.AddOpenApi();
 
