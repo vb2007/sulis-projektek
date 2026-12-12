@@ -12,7 +12,7 @@ public class Program
 
         builder.Services.AddControllers();
 
-        builder.Services.AddSingleton<IDataStore, DataStoer>();
+        builder.Services.AddSingleton<IDataStore, DataStore>();
         
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
         builder.Services.AddOpenApi();

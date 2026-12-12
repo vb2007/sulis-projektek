@@ -1,6 +1,6 @@
 ﻿namespace ToDo_VB_API.Model;
 
-public class DataStoer : IDataStore
+public class DataStore : IDataStore
 {
     readonly Dictionary<int, ToDoItem> toDoItems = new();
     readonly Dictionary<string, User> users = new();
