@@ -40,7 +40,7 @@ public class ToDoItemController : ControllerBase
         }
         catch
         {
-            return BadRequest("Invalid value.");
+            // return BadRequest("Invalid value.");
         }
 
         value.Id = newId;
