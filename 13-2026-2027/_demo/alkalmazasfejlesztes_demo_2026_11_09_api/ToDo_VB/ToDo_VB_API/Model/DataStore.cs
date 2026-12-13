@@ -7,7 +7,7 @@ public class DataStore : IDataStore
 
     public bool Add(ToDoItem item)
     {
-        if (!toDoItems.ContainsKey(item.Id))
+        if (toDoItems.ContainsKey(item.Id))
         {
             return false;
         }
@@ -18,7 +18,7 @@ public class DataStore : IDataStore
 
     public bool Add(User item)
     {
-        if (!users.ContainsKey(item.UserName))
+        if (users.ContainsKey(item.UserName))
         {
             return false;
         }
