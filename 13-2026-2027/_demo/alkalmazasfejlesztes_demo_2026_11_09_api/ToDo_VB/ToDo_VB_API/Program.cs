@@ -9,15 +9,11 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        var builder = WebApplication.CreateBuilder(args);
-
-        // Add services to the container.
+        WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
         builder.Services.AddControllers();
-        builder.Services.AddSingleton<IDataStore, DataStore>();
-        builder.Services.AddValidatorsFromAssemblyContaining<ToDoItemValidator>();
-        
-        // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+        builder.Services.AddSingleton<IDataStore, DataStore>(); //saját modellek használata
+        builder.Services.AddValidatorsFromAssemblyContaining<ToDoItemValidator>(); //validálás
         
         // Új .NET és swagger verziókban kell a validáláshoz (int | string) hogy a swagger engedje elküldeni a requestet
         builder.Services.ConfigureHttpJsonOptions(x => x.SerializerOptions.NumberHandling = JsonNumberHandling.Strict);
@@ -34,12 +30,8 @@ public class Program
         }
 
         app.UseHttpsRedirection();
-
         app.UseAuthorization();
-
-
         app.MapControllers();
-
         app.Run();
     }
 }
