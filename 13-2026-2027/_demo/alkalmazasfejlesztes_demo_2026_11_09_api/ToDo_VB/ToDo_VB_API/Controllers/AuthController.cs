@@ -1,6 +1,8 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 using ToDo_VB_API.Model;
+using ToDo_VB_API.Options;
 
 namespace ToDo_VB_API.Controllers;
 
@@ -9,11 +11,14 @@ namespace ToDo_VB_API.Controllers;
 public class AuthController : ControllerBase
 {
     readonly IDataStore _dataStore;
+    private readonly JwtOptions _jwtOptions;
     
-    public AuthController(IDataStore dataStore)
+    public AuthController(IDataStore dataStore, IOptions<JwtOptions> jwtOptions)
     {
         _dataStore = dataStore
                      ?? throw new ArgumentNullException(nameof(dataStore));
+
+        _jwtOptions = jwtOptions.Value;
     }
     
     // POST api/<AuthController>
