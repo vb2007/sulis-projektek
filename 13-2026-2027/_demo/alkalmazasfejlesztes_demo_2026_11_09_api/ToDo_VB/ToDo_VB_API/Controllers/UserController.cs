@@ -13,8 +13,6 @@ public class UserController : ControllerBase
     
     public UserController(IDataStore dataStore, IValidator<User> validator)
     {
-        //this. elhagyhatő _dataStore és _validator elől
-        
         _dataStore = dataStore
                      ?? throw new ArgumentNullException(nameof(dataStore));
         

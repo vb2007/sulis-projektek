@@ -35,6 +35,7 @@ public class Program
         builder.Services.AddControllers();
         builder.Services.AddSingleton<IDataStore, DataStore>(); //saját modellek használata
         builder.Services.AddValidatorsFromAssemblyContaining<ToDoItemValidator>(); //validálás
+        builder.Services.AddValidatorsFromAssemblyContaining<UserValidator>();
         
         // Új .NET és swagger verziókban kell a validáláshoz (int | string) hogy a swagger engedje elküldeni a requestet
         builder.Services.ConfigureHttpJsonOptions(x => x.SerializerOptions.NumberHandling = JsonNumberHandling.Strict);
