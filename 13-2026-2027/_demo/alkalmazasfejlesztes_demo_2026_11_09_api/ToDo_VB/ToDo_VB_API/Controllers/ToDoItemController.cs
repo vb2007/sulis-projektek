@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using FluentValidation;
+using Microsoft.AspNetCore.Mvc;
 using ToDo_VB_API.Model;
 
 namespace ToDo_VB_API.Controllers;
@@ -8,10 +9,15 @@ namespace ToDo_VB_API.Controllers;
 public class ToDoItemController : ControllerBase
 {
     readonly IDataStore dataStore;
-    public ToDoItemController(IDataStore dataStore)
+    private readonly IValidator<ToDoItem> validator;
+    
+    public ToDoItemController(IDataStore dataStore, IValidator<ToDoItem> validator)
     {
         this.dataStore = dataStore
             ?? throw new ArgumentNullException(nameof(dataStore));
+        
+        this.validator = validator
+            ?? throw new ArgumentNullException(nameof(validator));
     }
 
     // GET: api/<ToDoItemController>
