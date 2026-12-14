@@ -1,6 +1,10 @@
+using System.Text;
 using System.Text.Json.Serialization;
 using FluentValidation;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 using ToDo_VB_API.Model;
+using ToDo_VB_API.Options;
 using ToDo_VB_API.Validators;
 
 namespace ToDo_VB_API;
@@ -11,6 +15,23 @@ public class Program
     {
         WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
+        JwtOptions jwt = builder.Configuration.GetSection("Jwt").Get<JwtOptions>()!;
+        builder.Services
+            .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    ValidIssuer = jwt.Issuer,
+                    ValidAudience = jwt.Audience,
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.Key))
+                };
+            });
+        
         builder.Services.AddControllers();
         builder.Services.AddSingleton<IDataStore, DataStore>(); //saját modellek használata
         builder.Services.AddValidatorsFromAssemblyContaining<ToDoItemValidator>(); //validálás
@@ -22,7 +43,6 @@ public class Program
 
         WebApplication app = builder.Build();
 
-        // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())
         {
             app.MapOpenApi();
@@ -30,8 +50,12 @@ public class Program
         }
 
         app.UseHttpsRedirection();
+        
         app.UseAuthorization();
+        app.UseAuthentication();
+        
         app.MapControllers();
+        
         app.Run();
     }
 }
