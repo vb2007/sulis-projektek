@@ -9,7 +9,7 @@ using ToDo_VB_API.Validators;
 
 namespace ToDo_VB_API;
 
-public class Program
+public abstract class Program
 {
     public static void Main(string[] args)
     {

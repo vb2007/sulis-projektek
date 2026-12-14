@@ -3,7 +3,7 @@ using ToDo_VB_API.Model;
 
 namespace ToDo_VB_API.Validators;
 
-public class UserValidator : AbstractValidator<User>
+public abstract class UserValidator : AbstractValidator<User>
 {
     public UserValidator(IDataStore dataStore)
     {

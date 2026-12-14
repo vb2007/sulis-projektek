@@ -45,13 +45,13 @@ public class AuthController : ControllerBase
         SymmetricSecurityKey key = new (Encoding.UTF8.GetBytes(_jwtOptions.Key));
         SigningCredentials signingCredentials = new (key, SecurityAlgorithms.HmacSha256);
         Claim[] claims =
-        {
-            //new Claim() => Claim elhagyható
-            new (ClaimTypes.NameIdentifier, user.UserName),
-            new (ClaimTypes.Name, user.Name),
-            new (ClaimTypes.Email, user.Email),
-            new (ClaimTypes.Role, "user")
-        };
+            [
+                //new Claim() => Claim elhagyható
+                new (ClaimTypes.NameIdentifier, user.UserName),
+                new (ClaimTypes.Name, user.Name),
+                new (ClaimTypes.Email, user.Email),
+                new (ClaimTypes.Role, "user")
+            ];
 
         JwtSecurityToken token = new JwtSecurityToken(
             issuer: _jwtOptions.Issuer,

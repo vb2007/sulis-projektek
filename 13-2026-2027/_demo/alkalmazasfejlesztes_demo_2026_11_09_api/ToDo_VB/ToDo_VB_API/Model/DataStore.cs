@@ -2,82 +2,82 @@
 
 public class DataStore : IDataStore
 {
-    readonly Dictionary<int, ToDoItem> toDoItems = new();
-    readonly Dictionary<string, User> users = new();
+    readonly Dictionary<int, ToDoItem> _toDoItems = new();
+    readonly Dictionary<string, User> _users = new();
 
     public bool Add(ToDoItem item)
     {
-        if (toDoItems.ContainsKey(item.Id))
+        if (_toDoItems.ContainsKey(item.Id))
         {
             return false;
         }
 
-        toDoItems.Add(item.Id, item);
+        _toDoItems.Add(item.Id, item);
         return true;
     }
 
     public bool Add(User item)
     {
-        if (users.ContainsKey(item.UserName))
+        if (_users.ContainsKey(item.UserName))
         {
             return false;
         }
 
-        users.Add(item.UserName, item);
+        _users.Add(item.UserName, item);
         return true;
     }
 
     public bool Delete(ToDoItem item)
     {
-        if (!toDoItems.ContainsKey(item.Id))
+        if (!_toDoItems.ContainsKey(item.Id))
         {
             return false;
         }
 
-        toDoItems.Remove(item.Id);
+        _toDoItems.Remove(item.Id);
         return true;
     }
 
     public bool Delete(User item)
     {
-        if (!users.ContainsKey(item.UserName))
+        if (!_users.ContainsKey(item.UserName))
         {
             return false; 
         }
 
-        users.Remove(item.UserName);
+        _users.Remove(item.UserName);
         return true;
     }
 
     public bool Update(ToDoItem item)
     {
-        if (!toDoItems.ContainsKey(item.Id))
+        if (!_toDoItems.ContainsKey(item.Id))
         {
             return false;
         }
 
-        toDoItems[item.Id] = item;
+        _toDoItems[item.Id] = item;
         return true;
     }
 
     public bool Update(User item)
     {
-        if (!users.ContainsKey(item.UserName))
+        if (!_users.ContainsKey(item.UserName))
         {
             return false;
         }
 
-        users[item.UserName] = item;
+        _users[item.UserName] = item;
         return true;
     }
 
     public IEnumerable<ToDoItem> GetAll()
     {
-        return toDoItems.Values;
+        return _toDoItems.Values;
     }
 
     IEnumerable<User> IItemStore<User>.GetAll()
     {
-        return users.Values;
+        return _users.Values;
     }
 }
