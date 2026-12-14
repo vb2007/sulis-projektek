@@ -8,15 +8,17 @@ namespace ToDo_VB_API.Controllers;
 [ApiController]
 public class ToDoItemController : ControllerBase
 {
-    readonly IDataStore dataStore;
-    private readonly IValidator<ToDoItem> validator;
+    readonly IDataStore _dataStore;
+    private readonly IValidator<ToDoItem> _validator;
     
     public ToDoItemController(IDataStore dataStore, IValidator<ToDoItem> validator)
     {
-        this.dataStore = dataStore
+        //this. elhagyhatő _dataStore és _validator elől
+        
+        _dataStore = dataStore
             ?? throw new ArgumentNullException(nameof(dataStore));
         
-        this.validator = validator
+        _validator = validator
             ?? throw new ArgumentNullException(nameof(validator));
     }
 
@@ -24,7 +26,7 @@ public class ToDoItemController : ControllerBase
     [HttpGet]
     public IEnumerable<ToDoItem> Get()
     {
-        return ((IItemStore<ToDoItem>)dataStore).GetAll();
+        return ((IItemStore<ToDoItem>)_dataStore).GetAll();
     }
 
     // GET api/<ToDoItemController>/5
@@ -39,7 +41,7 @@ public class ToDoItemController : ControllerBase
     [HttpPost]
     public IActionResult Post([FromBody] ToDoItem value)
     {
-        var result = validator.Validate(value);
+        var result = _validator.Validate(value);
 
         if (!result.IsValid)
         {
@@ -57,7 +59,7 @@ public class ToDoItemController : ControllerBase
         }
 
         value.Id = newId;
-        dataStore.Add(value);
+        _dataStore.Add(value);
 
         return Ok(value);
     }
@@ -66,7 +68,7 @@ public class ToDoItemController : ControllerBase
     [HttpPut("{id}")]
     public IActionResult Put(int id, [FromBody] ToDoItem value)
     {
-        var result = validator.Validate(value);
+        var result = _validator.Validate(value);
 
         if (!result.IsValid)
         {
@@ -75,7 +77,7 @@ public class ToDoItemController : ControllerBase
         
         value.Id = id;
         
-        if (!dataStore.Update(value))
+        if (!_dataStore.Update(value))
         {
             return NotFound();
         }
@@ -94,7 +96,7 @@ public class ToDoItemController : ControllerBase
             return NotFound();
         }
 
-        dataStore.Delete(item);
+        _dataStore.Delete(item);
         return Ok(item);
     }
 }
