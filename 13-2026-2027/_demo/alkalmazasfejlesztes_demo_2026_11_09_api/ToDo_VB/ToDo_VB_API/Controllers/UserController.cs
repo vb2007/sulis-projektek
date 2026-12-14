@@ -1,4 +1,6 @@
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
+using ToDo_VB_API.Model;
 
 namespace ToDo_VB_API.Controllers;
 
@@ -6,6 +8,20 @@ namespace ToDo_VB_API.Controllers;
 [ApiController]
 public class UserController : ControllerBase
 {
+    readonly IDataStore _dataStore;
+    private readonly IValidator<User> _validator;
+    
+    public UserController(IDataStore dataStore, IValidator<User> validator)
+    {
+        //this. elhagyhatő _dataStore és _validator elől
+        
+        _dataStore = dataStore
+                     ?? throw new ArgumentNullException(nameof(dataStore));
+        
+        _validator = validator
+                     ?? throw new ArgumentNullException(nameof(validator));
+    }
+    
     // GET: api/<ValuesController>
     [HttpGet]
     public IEnumerable<string> Get()
