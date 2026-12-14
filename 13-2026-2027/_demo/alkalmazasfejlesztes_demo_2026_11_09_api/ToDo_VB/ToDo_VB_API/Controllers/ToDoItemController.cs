@@ -39,6 +39,13 @@ public class ToDoItemController : ControllerBase
     [HttpPost]
     public IActionResult Post([FromBody] ToDoItem value)
     {
+        var result = validator.Validate(value);
+
+        if (!result.IsValid)
+        {
+            return BadRequest(result);
+        }
+        
         int newId = 1;
         try
         {
@@ -59,6 +66,13 @@ public class ToDoItemController : ControllerBase
     [HttpPut("{id}")]
     public IActionResult Put(int id, [FromBody] ToDoItem value)
     {
+        var result = validator.Validate(value);
+
+        if (!result.IsValid)
+        {
+            return BadRequest(result);
+        }
+        
         value.Id = id;
         
         if (!dataStore.Update(value))
