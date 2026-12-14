@@ -1,4 +1,5 @@
 using FluentValidation;
+using FluentValidation.Results;
 using Microsoft.AspNetCore.Mvc;
 using ToDo_VB_API.Model;
 
@@ -22,33 +23,73 @@ public class UserController : ControllerBase
     
     // GET: api/<ValuesController>
     [HttpGet]
-    public IEnumerable<string> Get()
+    public IEnumerable<User> Get()
     {
-        return new string[] { "value1", "value2" };
+        return ((IItemStore<User>)_dataStore).GetAll();
     }
 
-    // GET api/<ValuesController>/5
+    // GET api/<ValuesController>/username
     [HttpGet("{id}")]
-    public string Get(int id)
+    public IActionResult Get(string userName)
     {
-        return "value";
+        User? user = Get().FirstOrDefault(x => x.UserName == userName);
+        return user == null ? NotFound() : Ok();
     }
 
     // POST api/<ValuesController>
     [HttpPost]
-    public void Post([FromBody] string value)
+    public IActionResult Post([FromBody] User value)
     {
+        ValidationResult result = _validator.Validate(value);
+        
+        if (!result.IsValid)
+        {
+            BadRequest(result);
+        }
+
+        _dataStore.Add(value);
+        return Ok(value);
     }
 
-    // PUT api/<ValuesController>/5
-    [HttpPut("{id}")]
-    public void Put(int id, [FromBody] string value)
+    // PUT api/<ValuesController>/username
+    [HttpPut("{username}")]
+    public IActionResult Put(string username, [FromBody] User value)
     {
+        if (username != value.UserName)
+        {
+            return BadRequest("May not change username.");
+        }
+        
+        ValidationResult result = _validator.Validate(value);
+
+        if (!result.IsValid)
+        {
+            return BadRequest(result);
+        }
+
+        value.UserName = username;
+
+        if (!_dataStore.Update(value))
+        {
+            return NotFound();
+        }
+
+        return Ok(value);
     }
 
-    // DELETE api/<ValuesController>/5
-    [HttpDelete("{id}")]
-    public void Delete(int id)
+    // DELETE api/<ValuesController>/username
+    [HttpDelete("{username}")]
+    public IActionResult Delete(string username)
     {
+        User? user = Get().FirstOrDefault(x => x.UserName == username);
+
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        _dataStore.Delete(user);
+
+        return NoContent();
     }
 }

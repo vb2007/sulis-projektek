@@ -1,4 +1,5 @@
 ﻿using FluentValidation;
+using FluentValidation.Results;
 using Microsoft.AspNetCore.Mvc;
 using ToDo_VB_API.Model;
 
@@ -41,7 +42,7 @@ public class ToDoItemController : ControllerBase
     [HttpPost]
     public IActionResult Post([FromBody] ToDoItem value)
     {
-        var result = _validator.Validate(value);
+        ValidationResult result = _validator.Validate(value);
 
         if (!result.IsValid)
         {
@@ -68,7 +69,7 @@ public class ToDoItemController : ControllerBase
     [HttpPut("{id}")]
     public IActionResult Put(int id, [FromBody] ToDoItem value)
     {
-        var result = _validator.Validate(value);
+        ValidationResult result = _validator.Validate(value);
 
         if (!result.IsValid)
         {
