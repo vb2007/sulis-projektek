@@ -1,6 +1,9 @@
-using FluentValidation;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
 using ToDo_VB_API.Model;
 using ToDo_VB_API.Options;
 
@@ -38,5 +41,28 @@ public class AuthController : ControllerBase
         {
             return BadRequest("Invalid username or password.");
         }
+
+        SymmetricSecurityKey key = new (Encoding.UTF8.GetBytes(_jwtOptions.Key));
+        SigningCredentials signingCredentials = new (key, SecurityAlgorithms.HmacSha256);
+        Claim[] claims =
+        {
+            //new Claim() => Claim elhagyható
+            new (ClaimTypes.NameIdentifier, user.UserName),
+            new (ClaimTypes.Name, user.Name),
+            new (ClaimTypes.Email, user.Email),
+            new (ClaimTypes.Role, "user")
+        };
+
+        JwtSecurityToken token = new JwtSecurityToken(
+            issuer: _jwtOptions.Issuer,
+            audience: _jwtOptions.Audience,
+            claims: claims,
+            expires: DateTime.Now.AddMinutes(15),
+            signingCredentials: signingCredentials
+        );
+
+        string tokenString = new JwtSecurityTokenHandler().WriteToken(token);
+
+        return Ok(tokenString);
     }
 }
