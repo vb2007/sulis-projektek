@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using ToDo_VB_API.Model;
 
 namespace ToDo_VB_API;
@@ -14,6 +15,9 @@ public class Program
         builder.Services.AddSingleton<IDataStore, DataStore>();
         
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+        
+        // Új .NET és swagger verziókban kell a validáláshoz (int | string) hogy a swagger engedje elküldeni a requestet
+        builder.Services.ConfigureHttpJsonOptions(x => x.SerializerOptions.NumberHandling = JsonNumberHandling.Strict);
         builder.Services.AddOpenApi();
         // builder.Services.AddEndpointsApiExplorer();
 
