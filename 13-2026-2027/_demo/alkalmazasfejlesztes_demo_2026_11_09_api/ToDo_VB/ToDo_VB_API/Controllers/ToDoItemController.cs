@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using FluentValidation.Results;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ToDo_VB_API.Model;
 
@@ -7,6 +8,7 @@ namespace ToDo_VB_API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+[Authorize]
 public class ToDoItemController : ControllerBase
 {
     readonly IDataStore _dataStore;
@@ -25,6 +27,7 @@ public class ToDoItemController : ControllerBase
 
     // GET: api/<ToDoItemController>
     [HttpGet]
+    [AllowAnonymous]
     public IEnumerable<ToDoItem> Get()
     {
         return ((IItemStore<ToDoItem>)_dataStore).GetAll();
