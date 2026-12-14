@@ -21,14 +21,14 @@ public class UserController : ControllerBase
                      ?? throw new ArgumentNullException(nameof(validator));
     }
     
-    // GET: api/<ValuesController>
+    // GET: api/<UserController>
     [HttpGet]
     public IEnumerable<User> Get()
     {
         return ((IItemStore<User>)_dataStore).GetAll();
     }
 
-    // GET api/<ValuesController>/username
+    // GET api/<UserController>/username
     [HttpGet("{id}")]
     public IActionResult Get(string userName)
     {
@@ -36,7 +36,7 @@ public class UserController : ControllerBase
         return user == null ? NotFound() : Ok();
     }
 
-    // POST api/<ValuesController>
+    // POST api/<UserController>
     [HttpPost]
     public IActionResult Post([FromBody] User value)
     {
@@ -51,7 +51,7 @@ public class UserController : ControllerBase
         return Ok(value);
     }
 
-    // PUT api/<ValuesController>/username
+    // PUT api/<UserController>/username
     [HttpPut("{username}")]
     public IActionResult Put(string username, [FromBody] User value)
     {
@@ -77,7 +77,7 @@ public class UserController : ControllerBase
         return Ok(value);
     }
 
-    // DELETE api/<ValuesController>/username
+    // DELETE api/<UserController>/username
     [HttpDelete("{username}")]
     public IActionResult Delete(string username)
     {
