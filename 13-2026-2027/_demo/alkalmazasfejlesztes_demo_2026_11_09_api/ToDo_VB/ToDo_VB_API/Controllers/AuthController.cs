@@ -20,8 +20,18 @@ public class AuthController : ControllerBase
     [HttpPost]
     public IActionResult Post([FromBody] AuthUser value)
     {
-        User user = ((IItemStore<User>)_dataStore)
+        User? user = ((IItemStore<User>)_dataStore)
             .GetAll()
-            .FirstOrDefault(x => x.UserName = value.Username);
+            .FirstOrDefault(x => x.UserName == value.Username);
+
+        if (user == null)
+        {
+            return BadRequest("Invalid username or password.");
+        }
+
+        if (!user.Matches(value.Password))
+        {
+            return BadRequest("Invalid username or password.");
+        }
     }
 }
