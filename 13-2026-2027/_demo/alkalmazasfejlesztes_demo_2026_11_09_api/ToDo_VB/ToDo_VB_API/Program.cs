@@ -1,5 +1,7 @@
 using System.Text.Json.Serialization;
+using FluentValidation;
 using ToDo_VB_API.Model;
+using ToDo_VB_API.Validators;
 
 namespace ToDo_VB_API;
 
@@ -13,6 +15,7 @@ public class Program
 
         builder.Services.AddControllers();
         builder.Services.AddSingleton<IDataStore, DataStore>();
+        builder.Services.AddValidatorsFromAssemblyContaining<ToDoItemValidator>();
         
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
         
