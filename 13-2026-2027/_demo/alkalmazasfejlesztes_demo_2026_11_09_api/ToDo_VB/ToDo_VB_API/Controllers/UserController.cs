@@ -1,5 +1,6 @@
 using FluentValidation;
 using FluentValidation.Results;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ToDo_VB_API.Model;
 
@@ -79,6 +80,8 @@ public class UserController : ControllerBase
 
     // DELETE api/<UserController>/username
     [HttpDelete("{username}")]
+    // [Authorize(Roles = "Administrator")]
+    // [Authorize(Roles = "Administrator, User")]
     public IActionResult Delete(string username)
     {
         User? user = Get().FirstOrDefault(x => x.UserName == username);
