@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Authorization;
@@ -54,10 +55,32 @@ public class UserController : ControllerBase
 
     // PUT api/<UserController>/username
     [HttpPut("{username}")]
+    [Authorize]
     public IActionResult Put(string username, [FromBody] User value)
     {
-        if (username == value.UserName)
+        ClaimsIdentity? identity = HttpContext.User.Identities as ClaimsIdentity;
+
+        if (identity == null)
         {
+            return BadRequest("Something went wrong.");
+        }
+
+        string identityUser = identity.Claims
+            .FirstOrDefault(x => x.Type == ClaimTypes.NameIdentifier)! //auth controllerben elmentve
+            .Value;
+        
+        if (username != identityUser)
+        {
+            bool isAdmin = identity.Claims
+                .Where(x => x.Type == ClaimTypes.Role)
+                .Where(_ => true) // avagy x => x.Value != null
+                .Any(x => x.Value! == "Administrator");
+
+            if (!isAdmin)
+            {
+                return BadRequest("May not change someone else's user.");
+            }
+            
             return BadRequest("May not change username.");
         }
         
