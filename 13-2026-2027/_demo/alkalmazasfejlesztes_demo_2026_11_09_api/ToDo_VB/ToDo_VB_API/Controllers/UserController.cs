@@ -29,7 +29,7 @@ public class UserController : ControllerBase
     }
 
     // GET api/<UserController>/username
-    [HttpGet("{id}")]
+    [HttpGet("{username}")]
     public IActionResult Get(string userName)
     {
         User? user = Get().FirstOrDefault(x => x.UserName == userName);
@@ -55,7 +55,7 @@ public class UserController : ControllerBase
     [HttpPut("{username}")]
     public IActionResult Put(string username, [FromBody] User value)
     {
-        if (username != value.UserName)
+        if (username == value.UserName)
         {
             return BadRequest("May not change username.");
         }
