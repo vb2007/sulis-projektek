@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Http;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using ToDo_VB_API.Model;
 
@@ -8,6 +8,14 @@ namespace ToDo_VB_API.Controllers;
 [ApiController]
 public class AuthController : ControllerBase
 {
+    readonly IDataStore _dataStore;
+    
+    public AuthController(IDataStore dataStore)
+    {
+        _dataStore = dataStore
+                     ?? throw new ArgumentNullException(nameof(dataStore));
+    }
+    
     // POST api/<AuthController>
     [HttpPost]
     public void Post([FromBody] AuthUser value)
