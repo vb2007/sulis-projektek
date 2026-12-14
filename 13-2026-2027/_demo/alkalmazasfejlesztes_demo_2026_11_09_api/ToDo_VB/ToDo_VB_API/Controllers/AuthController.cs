@@ -18,8 +18,10 @@ public class AuthController : ControllerBase
     
     // POST api/<AuthController>
     [HttpPost]
-    public void Post([FromBody] AuthUser value)
+    public IActionResult Post([FromBody] AuthUser value)
     {
-        
+        User user = ((IItemStore<User>)_dataStore)
+            .GetAll()
+            .FirstOrDefault(x => x.UserName = value.Username);
     }
 }
