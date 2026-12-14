@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.Json.Serialization;
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using MsOptions = Microsoft.Extensions.Options.Options;
 using Microsoft.IdentityModel.Tokens;
 using ToDo_VB_API.Model;
 using ToDo_VB_API.Options;
@@ -16,6 +17,8 @@ public abstract class Program
         WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
         JwtOptions jwt = builder.Configuration.GetSection("Jwt").Get<JwtOptions>()!;
+        // ez kell a jwt-hez az AuthController IOptions<JwtOptions> miatt. nem tudom miért, de nélküle crashel
+        builder.Services.AddSingleton(MsOptions.Create(jwt));
         builder.Services
             .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(options =>
