@@ -12,7 +12,7 @@ public class User
     public string UserName { get; set; } = "";
     public string Email { get; set; } = "";
     public string Name { get; set; } = "";
-    public byte[] Password { get; private set; } = Array.Empty<byte>();
+    private byte[] Password { get; set; } = Array.Empty<byte>();
     public string PasswordText
     {
         set => Password = new
