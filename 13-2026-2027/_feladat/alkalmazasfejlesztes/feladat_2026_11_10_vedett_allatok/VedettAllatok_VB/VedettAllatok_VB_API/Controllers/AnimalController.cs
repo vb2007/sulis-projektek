@@ -71,16 +71,25 @@ public class AnimalController : ControllerBase
         return Ok(animals);
     }
 
-    [HttpPost]
+    [HttpPost("animals")]
     public IActionResult Post([FromBody] Animal value)
     {
-        return Ok();
+        int newId = Get().Max(x => x.Id) + 1;
+        value.Id = newId;
+
+        _dataStore.Add(value);
+        return Ok(value);
     }
 
-    [HttpPut("{id}")]
+    [HttpPut("animals/{id}")]
     public IActionResult Put(int id, [FromBody] Animal value)
     {
-        return Ok();
+        if (id != value.Id)
+        {
+            return BadRequest("May not chnage the ID of an animal.");
+        }
+
+        return _dataStore.Update(value) ? Ok(value) : NotFound("No such animal with that ID.");
     }
 
     [HttpDelete("{id}")]
