@@ -6,7 +6,7 @@ abstract class Program
 {
     static async Task Main(string[] args)
     {
-        ApiHandler apiHandler = new ApiHandler("http://localhost:5135/api");
+        ApiHandler apiHandler = new ApiHandler("http://localhost:5135/api/");
         
         List<ApiHandler.AnimalResponse>? highestValuedAnimals = await apiHandler.HighestValuedAnimals();
 
@@ -17,11 +17,11 @@ abstract class Program
         }
         else
         {
-            Console.WriteLine($"\tA legnagyobb eszmei érték: {highestValuedAnimals.Select(x => x.value)}");
-            Console.WriteLine("\tÁllat(ok) ezzel az értékkel:\n");
+            Console.WriteLine($"\tA legnagyobb eszmei érték: {highestValuedAnimals[0].value}\n");
+            Console.WriteLine("\tÁllat(ok) ezzel az értékkel:");
             foreach (ApiHandler.AnimalResponse animal in highestValuedAnimals)
             {
-                Console.WriteLine($"{animal.id} - {animal.name} - {animal.year} - {animal.category}");            
+                Console.WriteLine($"\t{animal.id} - {animal.name} - {animal.year} - {animal.category}");            
             }
         }
     }
