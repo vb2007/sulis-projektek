@@ -1,4 +1,5 @@
 ﻿using System.Net.Http.Headers;
+using System.Text.Json;
 
 namespace Gyogyfurdok_VB_Console;
 
@@ -14,5 +15,33 @@ public class ApiHandler
         };
 
         _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+    }
+
+    public record GyogyfurdoResponse(int id, string nev, string telepules, int irsz, string megye);
+
+    private async Task<List<GyogyfurdoResponse>?> GetGyogyfurdok(string path)
+    {
+        HttpResponseMessage response = await _httpClient.GetAsync(path);
+        if (!response.IsSuccessStatusCode)
+        {
+            return null;
+        }
+
+        string content = await response.Content.ReadAsStringAsync();
+        List<GyogyfurdoResponse> gyogyfurdok = JsonSerializer.Deserialize<List<GyogyfurdoResponse>>(content) ?? [];
+
+        return gyogyfurdok.Count == 0 ? null : gyogyfurdok;
+    }
+
+    public async Task<int> GyogyfurdokSzama(string path, string varos)
+    {
+        List<GyogyfurdoResponse>? gyogyfurdok = await GetGyogyfurdok(path);
+
+        if (gyogyfurdok != null)
+        {
+            return gyogyfurdok.Where(x => x.telepules == "Budapest").Count();
+        }
+
+        return 0;
     }
 }
