@@ -1,3 +1,5 @@
+using Gyogyfurdok_VB_API.Models;
+
 namespace Gyogyfurdok_VB_API;
 
 public class Program
@@ -8,6 +10,13 @@ public class Program
 
         builder.Services.AddControllers();
         builder.Services.AddOpenApi();
+
+        //beolvasás
+        DataStore dataStore = new ();
+        string csvPath = Path.Combine(AppContext.BaseDirectory, "Sources", "gyogyfurdok.csv");
+        dataStore.LoadFromFile(File.ReadAllLines(csvPath).Skip(1));
+
+        builder.Services.AddSingleton<DataStore>(dataStore);
 
         WebApplication app = builder.Build();
 
