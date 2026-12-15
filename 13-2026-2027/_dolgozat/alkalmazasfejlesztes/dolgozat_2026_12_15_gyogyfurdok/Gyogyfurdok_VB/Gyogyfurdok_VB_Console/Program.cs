@@ -9,5 +9,20 @@ internal class Program
 
         int gyogyfurdoCountBudapest = await apiHandler.GyogyfurdokSzama("Budapest");
         Console.WriteLine($"1. feladat: Gyógyfürdők száma Budapesten: {gyogyfurdoCountBudapest}");
+
+        Console.Write("2. feladat: Add meg egy gyógyfürdő azonosítóját: ");
+        int gyogyfurdoIdInput = int.Parse(Console.ReadLine()!);
+        ApiHandler.GyogyfurdoResponse? gyogyfurdoById = await apiHandler.GyogyfurdoByid(gyogyfurdoIdInput);
+        if (gyogyfurdoById == null)
+        {
+            Console.WriteLine("\tNincs ilyen azonosítójú gyógyfürdő.");
+        }
+        else
+        {
+            Console.WriteLine($"\tNeve: {gyogyfurdoById.nev}");
+            Console.WriteLine($"\tTelepülése: {gyogyfurdoById.telepules}");
+            Console.WriteLine($"\tIrányítószáma: {gyogyfurdoById.irsz}");
+            Console.WriteLine($"\tMegyéje: {gyogyfurdoById.megye}");
+        }
     }
 }
