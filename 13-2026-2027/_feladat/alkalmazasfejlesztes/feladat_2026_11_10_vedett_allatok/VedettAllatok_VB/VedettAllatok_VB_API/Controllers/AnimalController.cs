@@ -92,9 +92,18 @@ public class AnimalController : ControllerBase
         return _dataStore.Update(value) ? Ok(value) : NotFound("No such animal with that ID.");
     }
 
-    [HttpDelete("{id}")]
+    [HttpDelete("animals/{id}")]
     public IActionResult Delete(int id)
     {
-        return Ok();
+        Animal? animal = Get().FirstOrDefault(x => x.Id == id);
+
+        if (animal == null)
+        {
+            return NotFound("No such animal with that ID");
+        }
+        
+        _dataStore.Delete(animal);
+
+        return NoContent();
     }
 }
