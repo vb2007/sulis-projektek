@@ -2,7 +2,7 @@
 
 public class DataStore : IDataStore
 {
-    private readonly Dictionary<int, Gyogyfurdo> _gyogyfurdok;
+    private readonly Dictionary<int, Gyogyfurdo> _gyogyfurdok = new();
 
     public void LoadFromFile(IEnumerable<string> dataLines)
     {
