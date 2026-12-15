@@ -24,5 +24,15 @@ abstract class Program
                 Console.WriteLine($"\t{animal.id} - {animal.name} - {animal.year} - {animal.category}");            
             }
         }
+
+        Console.WriteLine("\n2. feladat:");
+        Console.Write("\tAdd meg egy állat azonosítóját: ");
+        int inputId = int.Parse(Console.ReadLine()!);
+
+        ApiHandler.AnimalResponse? animalById = await apiHandler.AnimalById(inputId);
+
+        Console.WriteLine(animalById == null
+            ? "\tNincs állat ilyen azonosítóval."
+            : $"\t{animalById.id} - {animalById.name} - {animalById.year} - {animalById.category}");
     }
 }
