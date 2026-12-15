@@ -1,4 +1,5 @@
 using Gyogyfurdok_VB_API.Models;
+using System.Text.Json.Serialization;
 
 namespace Gyogyfurdok_VB_API;
 
@@ -9,6 +10,8 @@ public class Program
         WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
         builder.Services.AddControllers();
+
+        builder.Services.ConfigureHttpJsonOptions(x => x.SerializerOptions.NumberHandling = JsonNumberHandling.Strict);
         builder.Services.AddOpenApi();
 
         //beolvasás
@@ -28,7 +31,7 @@ public class Program
 
         app.UseAuthorization();
 
-        //app.UseHttpsRedirection();
+        app.UseHttpsRedirection();
 
         app.MapControllers();
 

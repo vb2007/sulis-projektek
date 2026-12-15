@@ -11,7 +11,8 @@ public class FurdoController : ControllerBase
 
     public FurdoController(IDataStore dataStore)
     {
-        _dataStore = dataStore;
+        _dataStore = dataStore
+            ?? throw new ArgumentNullException(nameof(dataStore));
     }
 
     [HttpGet]
