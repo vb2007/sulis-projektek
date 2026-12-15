@@ -35,7 +35,13 @@ public class AnimalController : ControllerBase
     public IActionResult GetByYear(int year)
     {
         IEnumerable<Animal> animals = Get().Where(x => x.Year == year);
-        return animals == null ? NotFound("No animals recorded in that year.") : Ok(animals);
+
+        if (!animals.Any())
+        {
+            return NotFound("No animals recorded in that year.");
+        }
+        
+        return Ok(animals);
     }
 
     // POST api/<AnimalController>
