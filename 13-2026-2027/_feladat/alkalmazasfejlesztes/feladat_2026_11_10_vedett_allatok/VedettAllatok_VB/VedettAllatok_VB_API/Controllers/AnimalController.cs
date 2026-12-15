@@ -16,14 +16,12 @@ public class AnimalController : ControllerBase
                      ?? throw new ArgumentNullException(nameof(dataStore));
     }
     
-    // GET: api/animals
     [HttpGet("animals")]
     public IEnumerable<Animal> Get()
     {
         return _dataStore.GetAll();
     }
-
-    // GET api/animalsById/{id}
+    
     [HttpGet("animalsById/{id}")]
     public IActionResult Get(int id)
     {
@@ -44,21 +42,34 @@ public class AnimalController : ControllerBase
         return Ok(animals);
     }
 
-    // POST api/<AnimalController>
+    [HttpGet("categories")]
+    public IActionResult GetCategories()
+    {
+        IEnumerable<string> categories = Get()
+            .Select(x => x.Category)
+            .Distinct()
+            .OrderBy(x => x);
+
+        if (!categories.Any())
+        {
+            return NotFound("No categories recorded.");
+        }
+        
+        return Ok(categories);
+    }
+
     [HttpPost]
     public IActionResult Post([FromBody] Animal value)
     {
         return Ok();
     }
 
-    // PUT api/<AnimalController>/5
     [HttpPut("{id}")]
     public IActionResult Put(int id, [FromBody] Animal value)
     {
         return Ok();
     }
 
-    // DELETE api/<AnimalController>/5
     [HttpDelete("{id}")]
     public IActionResult Delete(int id)
     {
