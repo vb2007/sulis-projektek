@@ -1,0 +1,11 @@
+@VedettAllatok_VB_API_HostAddress = http://localhost:5135
+
+GET {{VedettAllatok_VB_API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{VedettAllatok_VB_API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="VedettAllatok_VB_API/VedettAllatok_VB_API.csproj" />
+  <Project Path="VedettAllatok_VB_Console/VedettAllatok_VB_Console.csproj" />
+</Solution>

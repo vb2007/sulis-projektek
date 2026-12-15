@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0"/>
+        <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="11.0.0-preview.1.26230.3" />
+        <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Controllers\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Update="Source\vedett.csv">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+    </ItemGroup>
+
+    <!-- shortcut: codegenerator 11.0.0-preview.1 targets look in toolassets/net9.0 but ship only net11.0; delete once a fixed version is out -->
+    <Target Name="FixCodeGenToolAssets" BeforeTargets="EvaluateProjectInfoForCodeGeneration" Condition="'$(CodeGenerationTargetLocation)' != ''">
+        <ItemGroup>
+            <_CodeGenToolAsset Include="$(CodeGenerationTargetLocation)/toolassets/net11.0/**" />
+        </ItemGroup>
+        <Copy SourceFiles="@(_CodeGenToolAsset)" DestinationFolder="$(CodeGenerationTargetLocation)/toolassets/net9.0/%(RecursiveDir)" SkipUnchangedFiles="true" />
+    </Target>
+
+</Project>
