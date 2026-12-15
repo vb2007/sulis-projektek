@@ -6,7 +6,7 @@ public interface IDataStore : IItemStore<Gyogyfurdo> { }
 public interface IItemStore<T>
 {
     IEnumerable<T> GetAll();
-    bool Delete();
-    bool Update();
-    bool Add();
+    bool Add(T item);
+    bool Update(T item);
+    bool Delete(T item);
 }
