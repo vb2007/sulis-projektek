@@ -71,14 +71,4 @@ public class ApiHandler
         string content = await response.Content.ReadAsStringAsync();
         return JsonSerializer.Deserialize<GyogyfurdoResponse>(content);
     }
-
-    //public async Task<List<GyogyfurdoResponse>?> GetGyogyfurdokByTelepules()
-    //{
-    //    List<GyogyfurdoResponse>? gyogyfurdok = await GetGyogyfurdok("Furdo");
-
-    //    if (gyogyfurdok != null)
-    //    {
-    //        return gyogyfurdok.Distinct(x => x.telepules);
-    //    }
-    //}
 }

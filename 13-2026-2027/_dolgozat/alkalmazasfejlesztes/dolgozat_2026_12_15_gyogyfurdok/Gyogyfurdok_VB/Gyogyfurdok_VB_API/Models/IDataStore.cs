@@ -2,7 +2,6 @@
 
 public interface IDataStore : IItemStore<Gyogyfurdo> { }
 
-
 public interface IItemStore<T>
 {
     IEnumerable<T> GetAll();
