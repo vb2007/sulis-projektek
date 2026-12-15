@@ -49,7 +49,7 @@ public class DataStore : IDataStore
 
     public bool Add(Animal item)
     {
-        if (!_animals.ContainsKey(item.Id))
+        if (_animals.ContainsKey(item.Id))
         {
             return false;
         }

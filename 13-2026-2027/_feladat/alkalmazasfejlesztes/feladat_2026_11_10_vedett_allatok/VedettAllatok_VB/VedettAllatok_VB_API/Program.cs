@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using VedettAllatok_VB_API.Model;
 
 namespace VedettAllatok_VB_API;
 
@@ -13,6 +14,11 @@ public abstract class Program
         builder.Services.ConfigureHttpJsonOptions(x => x.SerializerOptions.NumberHandling = JsonNumberHandling.Strict);
         builder.Services.AddOpenApi();
 
+        //data reading
+        DataStore dataStore = new();
+        dataStore.LoadDataFromFile(File.ReadAllLines("Source/vedett.csv").Skip(1));
+        builder.Services.AddSingleton<IDataStore>(dataStore);
+        
         WebApplication app = builder.Build();
 
         // Configure the HTTP request pipeline.
