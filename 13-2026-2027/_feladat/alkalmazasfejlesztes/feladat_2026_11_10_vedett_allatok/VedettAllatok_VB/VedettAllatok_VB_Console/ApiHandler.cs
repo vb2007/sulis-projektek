@@ -33,7 +33,7 @@ public class ApiHandler
         List<AnimalResponse> animals = JsonSerializer.Deserialize<List<AnimalResponse>>(content) ?? [];
         if (animals.Count == 0)
         {
-            return animals;
+            return null;
         }
 
         int highestValue = animals.Max(x => int.Parse(x.value));
@@ -53,5 +53,24 @@ public class ApiHandler
         AnimalResponse animal = JsonSerializer.Deserialize<AnimalResponse>(content)!;
         
         return animal;
+    }
+
+    public async Task<List<AnimalResponse>?> AnimalsProtectedInYear(int year)
+    {
+        HttpResponseMessage httpResponseMessage = await _httpClient.GetAsync($"animalsByYear/{year}");
+
+        if (!httpResponseMessage.IsSuccessStatusCode)
+        {
+            return null;
+        }
+        
+        string content = await httpResponseMessage.Content.ReadAsStringAsync();
+        List<AnimalResponse> animals = JsonSerializer.Deserialize<List<AnimalResponse>>(content) ?? [];
+        if (animals.Count == 0)
+        {
+            return null;
+        }
+
+        return animals;
     }
 }

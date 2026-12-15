@@ -34,5 +34,23 @@ abstract class Program
         Console.WriteLine(animalById == null
             ? "\tNincs állat ilyen azonosítóval."
             : $"\t{animalById.id} - {animalById.name} - {animalById.year} - {animalById.category}");
+
+        Console.WriteLine("\n3. feladat:");
+        Console.Write("\tAdd meg egy állat védetté nyílvánításának évét: ");
+        int inputYearId = int.Parse(Console.ReadLine()!);
+        
+        List<ApiHandler.AnimalResponse>? animalsByYear = await apiHandler.AnimalsProtectedInYear(inputYearId);
+
+        if (animalsByYear == null)
+        {
+            Console.WriteLine("\tEgy állat sem lett védetté nyílvánítva ebben az évben.");
+        }
+        else
+        {
+            foreach (ApiHandler.AnimalResponse animal in animalsByYear)
+            {
+                Console.WriteLine($"\t{animal.id} - {animal.name} - {animal.category}");
+            }
+        }
     }
 }
