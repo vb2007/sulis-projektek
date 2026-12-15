@@ -45,6 +45,21 @@ public class ApiHandler
         return 0;
     }
 
+    public async Task<Dictionary<string, int>?> TelepulesenkentiSzam()
+    {
+        List<GyogyfurdoResponse>? gyogyfurdok = await GetGyogyfurdok("Furdo");
+
+        if (gyogyfurdok == null)
+        {
+            return null;
+        }
+
+        return gyogyfurdok!
+            .GroupBy(x => x.telepules)
+            .Where(x => x.Count() >= 2)
+            .ToDictionary(x => x.Key, x => x.Count());
+    }
+
     public async Task<GyogyfurdoResponse?> GyogyfurdoByid(int id)
     {
         HttpResponseMessage response = await _httpClient.GetAsync($"Furdo/{id}");

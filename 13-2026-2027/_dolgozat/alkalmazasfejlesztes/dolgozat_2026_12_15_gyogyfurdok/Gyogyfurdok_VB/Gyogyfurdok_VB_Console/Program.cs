@@ -24,5 +24,19 @@ internal class Program
             Console.WriteLine($"\tIrányítószáma: {gyogyfurdoById.irsz}");
             Console.WriteLine($"\tMegyéje: {gyogyfurdoById.megye}");
         }
+
+        Console.WriteLine("3. feladat:");
+        Dictionary<string, int>? telepulesek = await apiHandler.TelepulesenkentiSzam();
+        if (telepulesek == null)
+        {
+            Console.WriteLine("\tHiba az adatok lekérése közben.");
+        }
+        else
+        {
+            foreach (var telepules in telepulesek)
+            {
+                Console.WriteLine($"\tTelepülés: {telepules.Key}: {telepules.Value} fürdő");
+            }
+        }
     }
 }
