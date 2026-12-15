@@ -1,6 +1,6 @@
 ﻿namespace Gyogyfurdok_VB_API.Models;
 
-public interface IDataStore { }
+public interface IDataStore : IItemStore<Gyogyfurdo> { }
 
 
 public interface IItemStore<T>
