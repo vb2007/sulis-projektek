@@ -55,13 +55,8 @@ abstract class Program
 
         Console.WriteLine("\n4. feladat:");
         IEnumerable<string>? categories = await apiHandler.GetCategories();
-        if (categories == null)
-        {
-            Console.WriteLine("\tNem sikerült lekérni a kategóriákat");
-        }
-        else
-        {
-            Console.WriteLine($"\tAz összes kategória: {string.Join(';', categories)}");
-        }
+        Console.WriteLine(categories == null
+            ? "\tNem sikerült lekérni a kategóriákat"
+            : $"\tAz összes kategória: {string.Join(';', categories)}");
     }
 }
