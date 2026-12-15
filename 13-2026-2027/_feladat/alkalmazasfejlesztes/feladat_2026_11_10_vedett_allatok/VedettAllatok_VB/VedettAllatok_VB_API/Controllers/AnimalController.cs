@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using VedettAllatok_VB_API.Model;
 
 namespace VedettAllatok_VB_API.Controllers;
 
@@ -7,35 +8,47 @@ namespace VedettAllatok_VB_API.Controllers;
 [ApiController]
 public class AnimalController : ControllerBase
 {
+    private readonly IDataStore _dataStore;
+
+    public AnimalController(IDataStore dataStore)
+    {
+        _dataStore = dataStore
+                     ?? throw new ArgumentNullException(nameof(dataStore));
+    }
+    
     // GET: api/<AnimalController>
     [HttpGet]
-    public IEnumerable<string> Get()
+    public IEnumerable<Animal> Get()
     {
-        return new string[] { "value1", "value2" };
+        return _dataStore.GetAll();
     }
 
     // GET api/<AnimalController>/5
     [HttpGet("{id}")]
-    public string Get(int id)
+    public IActionResult Get(int id)
     {
-        return "value";
+        Animal? animal = Get().FirstOrDefault(x => x.Id == id);
+        return animal == null ? NotFound() : Ok(animal);
     }
 
     // POST api/<AnimalController>
     [HttpPost]
-    public void Post([FromBody] string value)
+    public IActionResult Post([FromBody] Animal value)
     {
+        return Ok();
     }
 
     // PUT api/<AnimalController>/5
     [HttpPut("{id}")]
-    public void Put(int id, [FromBody] string value)
+    public IActionResult Put(int id, [FromBody] Animal value)
     {
+        return Ok();
     }
 
     // DELETE api/<AnimalController>/5
     [HttpDelete("{id}")]
-    public void Delete(int id)
+    public IActionResult Delete(int id)
     {
+        return Ok();
     }
 }
