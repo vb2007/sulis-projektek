@@ -4,6 +4,8 @@ abstract class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+        ApiHandler apiHandler = new ApiHandler("http://localhost:5135/api");
+        
+        List<ApiHandler.AnimalResponse>? highestValuedAnimals = await apiHandler.HighestValuedAnimals();
     }
 }

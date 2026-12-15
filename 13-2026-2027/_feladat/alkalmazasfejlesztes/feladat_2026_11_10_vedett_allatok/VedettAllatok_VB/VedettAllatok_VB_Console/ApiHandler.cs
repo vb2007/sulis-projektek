@@ -19,20 +19,24 @@ public class ApiHandler
     }
 
     public record AnimalResponse(int id, string name, string value, int year, string category);
-    public record AnimalListResponse(List<AnimalResponse> Animals);
-
-    public async Task<AnimalListResponse?> HighestValuedAnimals(string path)
+    
+    public async Task<List<AnimalResponse>?> HighestValuedAnimals()
     {
-        AnimalListResponse? animalListResponse = null;
-
-        HttpResponseMessage httpResponseMessage = await _httpClient.GetAsync($"animals");
-        if (httpResponseMessage.IsSuccessStatusCode)
+        HttpResponseMessage httpResponseMessage = await _httpClient.GetAsync("animals");
+        
+        if (!httpResponseMessage.IsSuccessStatusCode)
         {
-            string content = await httpResponseMessage.Content.ReadAsStringAsync();
-            animalListResponse = JsonSerializer.Deserialize<AnimalListResponse>(content);
-            
+            return null;
         }
 
-        return animalListResponse;
+        string content = await httpResponseMessage.Content.ReadAsStringAsync();
+        List<AnimalResponse> animals = JsonSerializer.Deserialize<List<AnimalResponse>>(content) ?? [];
+        if (animals.Count == 0)
+        {
+            return animals;
+        }
+
+        int highestValue = animals.Max(x => int.Parse(x.value));
+        return animals.Where(x => int.Parse(x.value) == highestValue).ToList();
     }
 }
