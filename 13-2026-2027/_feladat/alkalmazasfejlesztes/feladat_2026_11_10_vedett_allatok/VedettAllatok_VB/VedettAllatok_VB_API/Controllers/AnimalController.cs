@@ -4,7 +4,7 @@ using VedettAllatok_VB_API.Model;
 
 namespace VedettAllatok_VB_API.Controllers;
 
-[Route("api/[controller]")]
+[Route("api/")]
 [ApiController]
 public class AnimalController : ControllerBase
 {
@@ -16,19 +16,26 @@ public class AnimalController : ControllerBase
                      ?? throw new ArgumentNullException(nameof(dataStore));
     }
     
-    // GET: api/<AnimalController>
-    [HttpGet]
+    // GET: api/animals
+    [HttpGet("animals")]
     public IEnumerable<Animal> Get()
     {
         return _dataStore.GetAll();
     }
 
-    // GET api/<AnimalController>/5
-    [HttpGet("{id}")]
+    // GET api/animalsById/{id}
+    [HttpGet("animalsById/{id}")]
     public IActionResult Get(int id)
     {
         Animal? animal = Get().FirstOrDefault(x => x.Id == id);
         return animal == null ? NotFound() : Ok(animal);
+    }
+
+    [HttpGet("animalsByYear/{year}")]
+    public IActionResult GetByYear(int year)
+    {
+        IEnumerable<Animal> animals = Get().Where(x => x.Year == year);
+        return animals == null ? NotFound("No animals recorded in that year.") : Ok(animals);
     }
 
     // POST api/<AnimalController>
