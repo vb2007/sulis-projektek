@@ -8,6 +8,19 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0"/>
+        <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="11.0.0-preview.1.26230.3" />
     </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Controllers\" />
+    </ItemGroup>
+
+    <!-- shortcut: codegenerator 11.0.0-preview.1 targets look in toolassets/net9.0 but ship only net11.0; delete once a fixed version is out -->
+    <Target Name="FixCodeGenToolAssets" BeforeTargets="EvaluateProjectInfoForCodeGeneration" Condition="'$(CodeGenerationTargetLocation)' != ''">
+        <ItemGroup>
+            <_CodeGenToolAsset Include="$(CodeGenerationTargetLocation)/toolassets/net11.0/**" />
+        </ItemGroup>
+        <Copy SourceFiles="@(_CodeGenToolAsset)" DestinationFolder="$(CodeGenerationTargetLocation)/toolassets/net9.0/%(RecursiveDir)" SkipUnchangedFiles="true" />
+    </Target>
 
 </Project>
