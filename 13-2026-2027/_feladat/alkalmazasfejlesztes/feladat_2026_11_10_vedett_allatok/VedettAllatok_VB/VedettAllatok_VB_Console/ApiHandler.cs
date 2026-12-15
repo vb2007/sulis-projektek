@@ -73,4 +73,24 @@ public class ApiHandler
 
         return animals;
     }
+
+    public async Task<List<string>?> GetCategories()
+    {
+        HttpResponseMessage httpResponseMessage = await _httpClient.GetAsync($"categories");
+        
+        if (!httpResponseMessage.IsSuccessStatusCode)
+        {
+            return null;
+        }
+        
+        string content = await httpResponseMessage.Content.ReadAsStringAsync();
+        List<string> categories = JsonSerializer.Deserialize<List<string>>(content) ?? [];
+        
+        if (categories.Count == 0)
+        {
+            return null;
+        }
+
+        return categories;
+    }
 }

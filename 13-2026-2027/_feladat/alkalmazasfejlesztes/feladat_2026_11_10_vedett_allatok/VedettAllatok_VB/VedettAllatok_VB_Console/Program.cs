@@ -52,5 +52,16 @@ abstract class Program
                 Console.WriteLine($"\t{animal.id} - {animal.name} - {animal.category}");
             }
         }
+
+        Console.WriteLine("\n4. feladat:");
+        IEnumerable<string>? categories = await apiHandler.GetCategories();
+        if (categories == null)
+        {
+            Console.WriteLine("\tNem sikerült lekérni a kategóriákat");
+        }
+        else
+        {
+            Console.WriteLine($"\tAz összes kategória: {string.Join(';', categories)}");
+        }
     }
 }
