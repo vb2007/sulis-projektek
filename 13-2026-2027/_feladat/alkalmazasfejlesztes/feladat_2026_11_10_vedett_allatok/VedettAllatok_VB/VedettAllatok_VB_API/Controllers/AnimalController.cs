@@ -58,6 +58,19 @@ public class AnimalController : ControllerBase
         return Ok(categories);
     }
 
+    [HttpGet("animalsByCategory/{category}")]
+    public IActionResult AnimalsByCategory(string category)
+    {
+        IEnumerable<Animal> animals = Get().Where(x => x.Category == category);
+
+        if (!animals.Any())
+        {
+            return NotFound("No animals recorded with such category");
+        }
+
+        return Ok(animals);
+    }
+
     [HttpPost]
     public IActionResult Post([FromBody] Animal value)
     {
