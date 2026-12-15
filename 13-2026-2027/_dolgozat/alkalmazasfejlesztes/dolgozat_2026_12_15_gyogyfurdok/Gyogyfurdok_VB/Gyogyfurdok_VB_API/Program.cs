@@ -19,7 +19,7 @@ public class Program
         string csvPath = Path.Combine(AppContext.BaseDirectory, "Sources", "gyogyfurdok.csv");
         dataStore.LoadFromFile(File.ReadAllLines(csvPath).Skip(1));
 
-        builder.Services.AddSingleton<DataStore>(dataStore);
+        builder.Services.AddSingleton<IDataStore>(dataStore);
 
         WebApplication app = builder.Build();
 
