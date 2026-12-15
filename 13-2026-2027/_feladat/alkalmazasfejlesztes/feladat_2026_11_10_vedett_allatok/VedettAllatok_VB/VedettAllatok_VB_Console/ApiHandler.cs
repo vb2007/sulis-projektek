@@ -57,7 +57,17 @@ public class ApiHandler
 
     public async Task<List<AnimalResponse>?> AnimalsProtectedInYear(int year)
     {
-        HttpResponseMessage httpResponseMessage = await _httpClient.GetAsync($"animalsByYear/{year}");
+        return await GetAnimals($"animalsByYear/{year}");
+    }
+
+    public async Task<List<AnimalResponse>?> AnimalsByCategory(string category)
+    {
+        return await GetAnimals($"animalsByCategory/{category}");
+    }
+
+    private async Task<List<AnimalResponse>?> GetAnimals(string path)
+    {
+        HttpResponseMessage httpResponseMessage = await _httpClient.GetAsync(path);
 
         if (!httpResponseMessage.IsSuccessStatusCode)
         {

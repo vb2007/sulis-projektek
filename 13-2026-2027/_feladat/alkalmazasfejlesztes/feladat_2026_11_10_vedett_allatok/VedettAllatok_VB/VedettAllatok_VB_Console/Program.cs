@@ -58,5 +58,19 @@ abstract class Program
         Console.WriteLine(categories == null
             ? "\tNem sikerült lekérni a kategóriákat"
             : $"\tAz összes kategória: {string.Join(';', categories)}");
+
+        Console.WriteLine("\n5. feladat:");
+        if (categories == null)
+        {
+            Console.WriteLine("\tNem sikerült lekérni a kategóriákat");
+        }
+        else
+        {
+            foreach (string category in categories)
+            {
+                List<ApiHandler.AnimalResponse>? animalsByCategory = await apiHandler.AnimalsByCategory(category);
+                Console.WriteLine($"\t{category}: {animalsByCategory?.Count ?? 0}");
+            }
+        }
     }
 }
