@@ -13,6 +13,7 @@
 
     <ItemGroup>
       <Folder Include="Controllers\" />
+      <Folder Include="Source\" />
     </ItemGroup>
 
     <!-- shortcut: codegenerator 11.0.0-preview.1 targets look in toolassets/net9.0 but ship only net11.0; delete once a fixed version is out -->
