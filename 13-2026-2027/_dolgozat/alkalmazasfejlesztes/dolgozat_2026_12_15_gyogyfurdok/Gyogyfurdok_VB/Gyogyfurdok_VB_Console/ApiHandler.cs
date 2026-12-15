@@ -33,9 +33,9 @@ public class ApiHandler
         return gyogyfurdok.Count == 0 ? null : gyogyfurdok;
     }
 
-    public async Task<int> GyogyfurdokSzama(string path, string varos)
+    public async Task<int> GyogyfurdokSzama(string telepules)
     {
-        List<GyogyfurdoResponse>? gyogyfurdok = await GetGyogyfurdok(path);
+        List<GyogyfurdoResponse>? gyogyfurdok = await GetGyogyfurdok("Furdo");
 
         if (gyogyfurdok != null)
         {
@@ -44,4 +44,26 @@ public class ApiHandler
 
         return 0;
     }
+
+    public async Task<GyogyfurdoResponse?> GyogyfurdoByid(int id)
+    {
+        HttpResponseMessage response = await _httpClient.GetAsync($"Furdo/{id}");
+        if (!response.IsSuccessStatusCode)
+        {
+            return null;
+        }
+
+        string content = await response.Content.ReadAsStringAsync();
+        return JsonSerializer.Deserialize<GyogyfurdoResponse>(content);
+    }
+
+    //public async Task<List<GyogyfurdoResponse>?> GetGyogyfurdokByTelepules()
+    //{
+    //    List<GyogyfurdoResponse>? gyogyfurdok = await GetGyogyfurdok("Furdo");
+
+    //    if (gyogyfurdok != null)
+    //    {
+    //        return gyogyfurdok.Distinct(x => x.telepules);
+    //    }
+    //}
 }
